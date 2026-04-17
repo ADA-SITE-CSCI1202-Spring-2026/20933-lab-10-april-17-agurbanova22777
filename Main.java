@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 public class Main {
@@ -28,5 +29,27 @@ public class Main {
 
         System.out.println("=== Filtered Product List (Affordable & In Stock) ===");
         products.forEach(System.out::println);
+
+        // ex. 2//
+         System.out.println("\n\n===== EXERCISE 2: MAPPING =====\n");
+        
+        List<Employee> employees = new ArrayList<>();
+        employees.add(new Employee("ALisa", "Aliyeva", 65000.0));
+        employees.add(new Employee("Alsu", "Gurbanova", 75000.0));
+        employees.add(new Employee("Boyukagha", "Gurbanov", 55000.0));
+        employees.add(new Employee("Aziz", "Aliyev", 80000.0));
+        employees.add(new Employee("Abbas", "Amirov", 62000.0));
+
+        Function<Employee, String> formatCard = emp -> 
+            "Name: [" + emp.getLastName() + ", " + emp.getFirstName() + "] - Salary: $" + emp.getSalary();
+
+        Function<Employee, Double> salaryPicker = Employee::getSalary;
+
+        System.out.println("Employee Information:\n");
+        for (Employee emp : employees) {
+            System.out.println(formatCard.apply(emp));
+            System.out.println("Salary Value: $" + salaryPicker.apply(emp));
+            System.out.println();
+        }
     }
 }
